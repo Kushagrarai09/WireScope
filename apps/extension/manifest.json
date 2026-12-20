@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "WireScope HTTP Monitor",
+  "version": "1.0.0",
+  "description": "Capture HTTP requests from the active tab and inspect them in WireScope.",
+  "permissions": ["debugger", "activeTab", "storage"],
+  "host_permissions": ["http://127.0.0.1:7400/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "WireScope" }
+}
