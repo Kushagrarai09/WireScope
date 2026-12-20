@@ -1,0 +1,15 @@
+{
+  "name": "wirescope",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n SERVER,DASHBOARD -c blue,green \"npm:dev:server\" \"npm:dev:dashboard\"",
+    "dev:server": "npm --workspace apps/server run dev",
+    "dev:dashboard": "npm --workspace apps/dashboard run dev",
+    "build": "npm --workspace @wirescope/express run build && npm --workspace apps/dashboard run build && npm --workspace apps/server run build",
+    "start": "npm --workspace apps/server start"
+  },
+  "workspaces": ["apps/server", "apps/dashboard", "packages/express-sdk", "packages/shared-types"],
+  "devDependencies": { "concurrently": "^9.1.2", "typescript": "^5.7.3" }
+}
